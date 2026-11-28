@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1221">
+<title>Film Panosu</title>
+<link rel="stylesheet" href="/app.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header class="bar"><div class="wrap top"><a class="brand" href="/"><span class="logo" aria-hidden="true">▣</span> Film Panosu</a><button id="share" class="quiet" type="button">Karekodu paylaş</button></div></header>
+<main id="public-view" class="wrap">
+  <section class="intro">
+    <div class="film-art" aria-hidden="true"></div>
+    <div class="intro-copy"><h1>Bir film öner.<br><em>Sonraki filmini keşfet.</em></h1><p>Favori filmini ekle, aynı türdeki önerilere göz at.</p></div>
+  </section>
+  <section class="form-card" id="form-card" aria-labelledby="form-title">
+    <h2 id="form-title">Film öner</h2>
+    <p class="sub">Panoda film adı, yönetmen ve seçtiğin tür görünür.</p>
+    <form id="film-form">
+      <div class="fields">
+        <label>Yönetmen<input name="director" required maxlength="100" placeholder="Örn. Pete Docter" autocomplete="off"></label>
+        <label>Film adı<input name="title" required maxlength="100" placeholder="Örn. Ters Yüz" autocomplete="off"></label>
+        <label>Film türü<select name="genre" id="genre" required><option value="">Tür seç</option></select></label>
+      </div>
+      <div id="reply-banner" hidden><span id="reply-label"></span><button class="quiet" type="button" id="cancel-reply">Vazgeç</button></div>
+      <div class="form-end"><p id="form-status" class="status" role="status"></p><button class="primary" type="submit">Panoya ekle</button></div>
+    </form>
+  </section>
+  <section class="playlist" aria-labelledby="playlist-title">
+    <div class="section-head"><h2 id="playlist-title">Panodaki filmler</h2><span class="sub" id="count"></span></div>
+    <div class="filters" id="filters" aria-label="Film türü filtreleri"></div>
+    <div id="films" class="films" aria-live="polite"><p class="sub">Pano yükleniyor…</p></div>
+    <p class="sub example">Örnek öneri · Animasyon kategorisinde Ters Yüz’e benzer bir film olarak Coco’yu önerebilirsin.</p>
+  </section>
+</main>
+<main class="wrap admin" id="admin-view" hidden>
+  <section class="form-card"><h1>Yönetici paneli</h1>
+    <form id="login" hidden><label>Yönetici parolası<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label><button class="primary">Giriş yap</button></form>
+    <div id="admin-controls" hidden><div class="admin-actions"><button class="primary" type="button" id="toggle-board"></button><button class="quiet" id="logout" type="button">Çıkış yap</button></div><p class="sub" id="admin-count"></p><div id="admin-items" class="films"></div></div>
+    <p class="status" id="admin-status" role="status"></p>
+  </section>
+</main>
+<footer class="wrap foot"><span>Film Panosu</span><a href="/admin">Yönetici paneli</a></footer>
+<dialog id="share-dialog"><div class="section-head"><h2>Karekodu paylaş</h2><form method="dialog"><button class="quiet">Kapat</button></form></div><p class="sub">Telefon kamerasıyla okut ve panoya katıl.</p><img src="/karekod.png" alt="Film Panosu karekodu" width="264" height="264"><div class="share-actions"><a class="primary" href="/karekod.png" download="Film_Panosu_Karekod.png">PNG indir</a><button class="quiet" id="copy" type="button">Bağlantıyı kopyala</button></div><p class="status" id="share-status" role="status"></p></dialog>
+</body>
+</html>
