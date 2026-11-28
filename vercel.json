@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "buildCommand": "node scripts/build-vercel.mjs",
+  "outputDirectory": "vercel-static",
+  "rewrites": [
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/api/:route*", "destination": "/api/bridge?route=:route*" }
+  ]
+}

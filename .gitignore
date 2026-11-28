@@ -2,3 +2,6 @@ dist/
 .env
 .dev.vars
 *.sqlite
+
+vercel-static/
+.vercel/
